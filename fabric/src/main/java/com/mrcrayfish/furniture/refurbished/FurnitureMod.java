@@ -1,5 +1,6 @@
 package com.mrcrayfish.furniture.refurbished;
 
+import net.minecraft.core.RegistrySetBuilder;
 import com.mrcrayfish.framework.FrameworkSetup;
 import com.mrcrayfish.framework.api.datagen.FrameworkModelProvider;
 import com.mrcrayfish.furniture.refurbished.blockentity.CuttingBoardBlockEntity;
@@ -226,7 +227,7 @@ public class FurnitureMod implements ModInitializer, DataGeneratorEntrypoint
             Network.getPlay().sendToPlayer(() -> player, new MessageWorkbench.SyncRecipes(recipes));
         });
     }
-
+    
     @Override
     @SuppressWarnings({"UnstableApiUsage", "unchecked"})
     public void onInitializeDataGenerator(FabricDataGenerator generator)
@@ -247,5 +248,12 @@ public class FurnitureMod implements ModInitializer, DataGeneratorEntrypoint
         pack.addProvider(FurnitureRegistryProvider::new);
         pack.addProvider((FabricDataGenerator.Pack.Factory<FrameworkModelProvider>) output ->
             new FrameworkModelProvider(output, CommonBlockStatesGenerator::new, CommonItemModelsGenerator::new));
+    }
+
+    @Override
+    public void buildReloadableRegistry(RegistrySetBuilder builder)
+    {
+        builder.add(Registries.LOOT_TABLE, new CommonLootTableProvider());
+        builder.add(CommonRecipeProvider.create());
     }
 }
